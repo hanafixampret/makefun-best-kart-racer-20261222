@@ -1,0 +1,52 @@
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #17251d;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  overflow: hidden;
+}
+#stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 190, 92, .28), transparent 34%),
+    radial-gradient(circle at 84% 88%, rgba(64, 170, 150, .24), transparent 38%),
+    linear-gradient(145deg, #13231a, #213b28 55%, #14261d);
+}
+#game-canvas {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .55), 0 0 0 3px rgba(255, 226, 160, .18);
+  background: #79b657;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#touch-controls {
+  position: absolute;
+  inset: auto 14px 14px 14px;
+  display: none;
+  justify-content: space-between;
+  pointer-events: none;
+}
+#touch-controls button {
+  pointer-events: auto;
+  border: 2px solid rgba(255,255,255,.65);
+  border-radius: 999px;
+  background: rgba(20, 38, 28, .62);
+  color: #fff7dd;
+  font: 800 15px "Trebuchet MS", system-ui, sans-serif;
+  min-width: 64px;
+  min-height: 56px;
+  padding: 10px 14px;
+}
+@media (pointer: coarse) {
+  #touch-controls { display: flex; }
+  #game-canvas { border-radius: 0; }
+}
